@@ -1,70 +1,85 @@
-# Getting Started with Create React App
+# React Quiz v2
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A small React quiz application that presents timed multiple-choice questions and tracks the user's score. Built with Create React App and a simple JSON data source.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- Timed quiz with per-question timer
+- Multiple-choice questions with immediate feedback
+- Progress tracking and final score screen
+- Lightweight, component-based React architecture
 
-### `npm start`
+## Quick Start
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Prerequisites: Node.js (>=14) and npm.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+1. Install dependencies
 
-### `npm test`
+```bash
+npm install
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+2. Run the development server
 
-### `npm run build`
+```bash
+npm start
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Open http://localhost:3000 in your browser.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+3. Build for production
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+npm run build
+```
 
-### `npm run eject`
+## Project Structure
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+- `public/` — static assets and HTML template
+- `src/` — application source code
+- `src/components/` — React components (App.js, Main.js, Question.js, Options.js, Timer.js, etc.)
+- `data/questions.json` — quiz questions data
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Key files:
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+- [src/components/App.js](src/components/App.js)
+- [src/components/Main.js](src/components/Main.js)
+- [src/components/Question.js](src/components/Question.js)
+- [src/components/Options.js](src/components/Options.js)
+- [data/questions.json](data/questions.json)
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Data Format
 
-## Learn More
+`data/questions.json` contains an array of question objects. Each object should include the question text, an array of options, and the index or id of the correct option. Example:
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```json
+[
+  {
+    "id": 1,
+    "question": "Which language runs in a web browser?",
+    "options": ["Java", "C", "Python", "JavaScript"],
+    "correctIndex": 3
+  }
+]
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Customization
 
-### Code Splitting
+- To add questions, edit `data/questions.json`.
+- To change timing, adjust the `Timer.js` component logic.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## Testing
 
-### Analyzing the Bundle Size
+No automated tests are included by default. You can add tests and run them with:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+```bash
+npm test
+```
 
-### Making a Progressive Web App
+## Contribution
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+Feel free to open issues or submit pull requests to improve the quiz, add features, or fix bugs.
 
-### Advanced Configuration
+## License
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+This project is provided for learning and educational purposes only.
