@@ -1,11 +1,14 @@
-function Options({ question, dispatch, answer }) {
+import { useQuiz } from "./context/ReactQuizContext";
+
+function Options() {
+  const { question, dispatch, answer } = useQuiz();
   const hasAnswered = answer !== null;
   return (
     <div className="options">
       {question.options.map((option, index) => (
         <button
           className={`btn btn-option ${index === answer ? "answer" : ""} ${hasAnswered ? (index === question.correctOption ? "correct" : "wrong") : ""}`}
-          key={option}
+          key={index}
           disabled={hasAnswered}
           onClick={() => dispatch({ type: "newAnswer", payload: index })}
         >
